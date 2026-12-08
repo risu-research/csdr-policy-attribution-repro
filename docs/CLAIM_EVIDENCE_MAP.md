@@ -1,27 +1,15 @@
-# Claim-to-evidence map (BIBM V62)
+# Research evidence and reproduction scope
 
-| Paper claim | Primary basis | Reproduced by `python reproduce.py all`? | Exact limitation |
-|---|---|---|---|
-| 15 original WARC responses from nine sponsor-page identities (11 literal target URLs) | `data/captures.csv` + Common Crawl HTTP byte ranges | YES | Requires original archive objects online |
-| Lilly displays BI policy in 2019 (27/27) | Lilly & BI 2019 original WARC records | YES | 83 sec apart, not the website's edit time |
-| Bayer displays Sanofi policy in 2023 (25/25) | Bayer & Sanofi 2023-02-01 originals | YES | 647 sec apart, not a causal explanation |
-| ONO displays UCB policy in 2024 (21/21) | ONO Sep 2024 & UCB Oct 2024 originals | YES | ~31 days apart, corroborated separately by Wayback Aug 2024 |
-| 0/6 complete matches against purposive other-company controls | Six recorded recipient-control pairs | YES | Controls were selected after cases; not false-positive rate |
-| Roche own policy 19 paragraphs unchanged | Roche 2019, 2023, 2024 originals | YES | Only at these three observed states |
-| BI own policy 27 paragraphs unchanged | BI 2019 & 2023 originals | YES | Only at these two observed states |
-| Bayer own policy in 2020 and 2022 | Bayer 2020 & 2022 original WARC | YES | Does not prove every day between captures |
-| Bayer's transition occurred between two observations | 2022 WARC plus dated 2023 Wayback evidence pointer | PARTIAL | Original Jan. 27 Wayback body not independently byte-verified in this release |
-| Lilly pre-transition text named Lilly | July 2019 Wayback pointer | NO (historical lead) | Earlier raw response not in the 15-WARC set |
-| ONO pre-transition text named ONO | Feb. 2023 Wayback pointer | NO (historical lead) | Earlier raw response not in the 15-WARC set |
-| 14 trial records / five sponsor handoffs | `data/exploratory_route_14.csv` and `data/exploratory_route_5_sponsors.csv` | COUNTS ONLY | Original Oct. 28, 2026 HTTP transactions not retained |
-| 19 sponsor pages / 171 unordered comparison pairs | Exploratory browser inspection described in paper | NO | The 19 full original pages were not preserved immutably |
-| Conditions apply to another sponsor | Identical actual pages + company names within policy | YES for textual attribution | Not an authorized claim about underlying legal rights or request adjudication |
-| Effect on researcher requests | No applicant records used | NO | No measured applicant outcomes or causality |
+| Observation | Evidence | Reproduction scope |
+| --- | --- | --- |
+| 15 WARC responses covering nine sponsor identities and 11 literal URLs | `data/captures.csv` | Exact byte-range recovery and digest verification |
+| Lilly/BI (2019), Bayer/Sanofi (2023), ONO/UCB (2024) | Six original WARC records | Ordered HTML policy paragraphs: 27/27, 25/25 and 21/21 respectively |
+| Six selected other-sponsor controls | Recorded comparison pairs | 0/6 complete policy matches |
+| Roche across three dates; BI across two dates | Original WARC records | 19 and 27 unchanged paragraphs, respectively |
+| Bayer 2020/2022 and 2023 | Original WARC records | 16 unchanged earlier paragraphs; none shared with the changed 2023 policy |
+| Earlier own-sponsor pages for Lilly and ONO and Bayer transition timing | `data/historical_wayback_leads.csv` | Dated archive pointers; earlier response bytes are outside the frozen WARC set |
+| 14 trial routes across five sponsors | October 28, 2026 observation tables | Recount recorded labels; complete historical HTTP responses were not retained |
+| 19 sponsor pages and 171 exploratory pairs | Paper's exploratory comparison | Complete source HTML was not preserved |
+| Policy-list layout | `visibility/observations.csv` | 30 local Chromium conditions on the 15 original captures |
 
-`YES` means the actual historical source content is retrieved byte-for-byte, rehashed, reparsed and the result recomputed, not merely that a saved CSV agrees. The manuscript should accurately distinguish this reproducibility tier from exploratory evidence.
-
-## Interpretation details
-
-The 27/27, 25/25 and 21/21 values count parsed HTML `<p>` elements after removing the first retirement notice paragraph. Those are **HTML element counts, not 73 independent legal violations**. Each matched full policy is one page-level finding.
-
-The six other-company controls compare **entire paragraph sequences**. The sample is fixed and intentionally chosen, not random, and the controls were selected after the three cases were recognized.
+The original policy comparisons count HTML paragraph elements after excluding a retirement notice where present. The selected cases and controls describe the archived captures. The browser replay adds computed display and layout evidence under a documented local environment. Historical browser dependencies, applicant exposure and request outcomes remain unknown.

@@ -1,0 +1,9 @@
+{
+  "title": "When Trial Data Portals Move: CSDR Sponsor-Policy Attribution Reproduction Package",
+  "description": "Research code and derived observations for the comparison of sponsor-policy content in 15 archived ClinicalStudyDataRequest.com HTTP responses. Version 1.1.0 adds 30 Chromium replay conditions that distinguish computed display, ancestor suppression and layout rectangles. The original source comparisons are unchanged. The archive includes source coordinates, cryptographic digests, verification code and derived observations; third-party HTML is retrieved separately. Original code is MIT licensed; original derived tables are CC0-1.0.",
+  "creators": [{"name": "Lee, Moon Hwan", "affiliation": "RISU Institute"}],
+  "upload_type": "software",
+  "license": "mit",
+  "version": "1.1.0",
+  "keywords": ["clinical trial data sharing", "Common Crawl", "policy provenance", "browser replay", "reproducible research"]
+}
