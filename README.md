@@ -2,7 +2,7 @@
 
 Research data and code for *When Trial Data Portals Move: Cross-Sponsor Policy Mismatches* (IEEE BIBM 2026, P283), by Moon Hwan Lee, RISU Institute.
 
-Version 1.1.0 adds a [browser replay of archived policy lists](visibility/README.md) to the original [v1.0.0 archive](https://doi.org/10.5281/zenodo.24057242). The original source comparisons remain unchanged.
+[Version 1.1.0](https://doi.org/10.5281/zenodo.24961424) adds a [browser replay of archived policy lists](visibility/README.md) to the original [v1.0.0 archive](https://doi.org/10.5281/zenodo.24057242). The original source comparisons remain unchanged.
 
 ## Source comparisons
 
@@ -50,6 +50,6 @@ python check_outputs.py
 
 ## Citation and reuse
 
-Cite the version used. The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.24057242) identifies the original frozen release. The source repository and subsequent versions are listed at https://github.com/risu-research/csdr-policy-attribution-repro.
+Cite the version used: [v1.1.0 DOI](https://doi.org/10.5281/zenodo.24961424). The [v1.0.0 DOI](https://doi.org/10.5281/zenodo.24057242) identifies the original frozen release. The source repository and subsequent versions are listed at https://github.com/risu-research/csdr-policy-attribution-repro.
 
 Original code is MIT licensed and original derived metadata tables are CC0-1.0. Third-party CSDR HTML and WARC records are retrieved from Common Crawl and are not redistributed. No patient-level data are included. See `LICENSE` and `LICENSE-DATA`.
