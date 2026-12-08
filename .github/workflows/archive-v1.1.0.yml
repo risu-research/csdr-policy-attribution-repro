@@ -1,0 +1,66 @@
+name: Archive CSDR v1.1.0
+on:
+  push:
+    branches: [release/v1.1.0]
+    paths: ['.github/workflows/archive-v1.1.0.yml']
+permissions:
+  contents: write
+concurrency:
+  group: csdr-release-v1.1.0
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_SHA: 048a64d1d89962c9257725c21d1f09d0b6585f01
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 048a64d1d89962c9257725c21d1f09d0b6585f01
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify frozen release
+        run: |
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          sha256sum -c MANIFEST_SHA256.txt
+          python -m pip install -r requirements.txt
+          python -m unittest discover -s tests -v
+          python visibility/replay.py
+      - name: Publish exact reviewed source
+        run: |
+          if ! gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create v1.1.0 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --title 'CSDR Sponsor-Policy Attribution Reproduction Package v1.1.0' --notes-file visibility/RELEASE_NOTES.md --latest
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.0" --jq .sha)" = "$RELEASE_SHA"
+          gh release view v1.1.0 --repo "$GITHUB_REPOSITORY" --json tagName,url,publishedAt,isDraft,isPrerelease
+      - name: Check Zenodo version
+        run: |
+          python - <<'PY'
+          import json, time, urllib.request, urllib.parse
+          def get(url):
+              req = urllib.request.Request(url, headers={'User-Agent':'CSDR-release-verification/1.1'})
+              with urllib.request.urlopen(req, timeout=15) as response:
+                  return json.load(response)
+          old = get('https://zenodo.org/api/records/24057242')
+          concept = str(old.get('conceptrecid', ''))
+          if not concept:
+              raise RuntimeError('Prior record has no concept identifier')
+          for attempt in range(8):
+              try:
+                  url = 'https://zenodo.org/api/records/?' + urllib.parse.urlencode({'q':'conceptrecid:'+concept,'all_versions':'true','size':25})
+                  hits = get(url).get('hits',{}).get('hits',[])
+                  found = [x for x in hits if x.get('metadata',{}).get('version') in ('1.1.0','v1.1.0') and str(x.get('conceptrecid'))==concept]
+                  if len(found)==1:
+                      x=found[0]
+                      print(json.dumps({'status':'published_verified','id':x['id'],'doi':x.get('doi'),'conceptrecid':concept,'version':x['metadata']['version'],'title':x['metadata']['title'],'files':x.get('files',[])},ensure_ascii=False))
+                      break
+              except Exception as exc:
+                  print('Zenodo lookup:', type(exc).__name__, str(exc)[:180])
+              if attempt<7: time.sleep(10)
+          else:
+              print('Zenodo version not yet verified; do not create a duplicate record.')
+          PY
